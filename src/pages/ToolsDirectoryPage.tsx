@@ -8,6 +8,7 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { ToolCard } from '../components/common/ToolCard';
 import { ToolIcon } from '../components/common/ToolIcon';
+import { ResponsiveBannerSlot } from '../components/ads/AdsterraAds';
 
 export const ToolsDirectoryPage: React.FC<{ initialTab?: 'tools' | 'categories' }> = ({
   initialTab = 'tools',
@@ -192,7 +193,13 @@ export const ToolsDirectoryPage: React.FC<{ initialTab?: 'tools' | 'categories' 
         </div>
       )}
 
-      <div className="mt-12 rounded-2xl border border-[#DFE5F2] bg-white p-6 sm:flex sm:items-center sm:justify-between dark:border-slate-800 dark:bg-[#131A2F]">
+      <ResponsiveBannerSlot
+        desktopPlacement="468x60_1"
+        mobilePlacement="320x50_1"
+        className="mt-10"
+      />
+
+      <div className="mt-10 rounded-2xl border border-[#DFE5F2] bg-white p-6 sm:flex sm:items-center sm:justify-between dark:border-slate-800 dark:bg-[#131A2F]">
         <div>
           <h2 className="font-display text-lg font-bold text-[#18213B] dark:text-white">
             Want to learn the formulas behind these tools?

@@ -17,6 +17,7 @@ import { useAppContext } from '../context/AppContext';
 import { SeoHead } from '../components/common/SeoHead';
 import { ToolCard } from '../components/common/ToolCard';
 import { ToolIcon } from '../components/common/ToolIcon';
+import { AdsterraNativeBanner, ResponsiveBannerSlot } from '../components/ads/AdsterraAds';
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -281,6 +282,12 @@ export const HomePage: React.FC = () => {
             <ToolCard key={tool.slug} tool={tool} />
           ))}
         </div>
+
+        <ResponsiveBannerSlot
+          desktopPlacement="468x60_1"
+          mobilePlacement="320x50_1"
+          className="mt-10"
+        />
       </section>
 
       {/* BROWSE BY CATEGORY — Exact RajToolBox Category Cards */}
@@ -452,6 +459,11 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* DEDICATED NATIVE BANNER SECTION BELOW GUIDES */}
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+        <AdsterraNativeBanner />
       </section>
 
       {/* WHY RAJMATHBOX — Exact RajToolBox 3-Card Trust Section */}

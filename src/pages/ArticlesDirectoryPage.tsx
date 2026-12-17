@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Search } from 'lucide-react';
 import { MATH_ARTICLES } from '../data/articlesCatalog';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
+import { ResponsiveBannerSlot } from '../components/ads/AdsterraAds';
 
 export const ArticlesDirectoryPage: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -130,6 +131,12 @@ export const ArticlesDirectoryPage: React.FC = () => {
           ))}
         </div>
       )}
+
+      <ResponsiveBannerSlot
+        desktopPlacement="300x250_1"
+        mobilePlacement="320x50_1"
+        className="mt-10"
+      />
     </div>
   );
 };

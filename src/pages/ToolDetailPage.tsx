@@ -11,6 +11,7 @@ import { CalculatorRenderer } from '../components/calculators/CalculatorRenderer
 import { FaqAccordion } from '../components/common/FaqAccordion';
 import { ToolCard } from '../components/common/ToolCard';
 import { NotFoundPage } from './TrustPages';
+import { DesktopSidebarAdSlot, ResponsiveBannerSlot } from '../components/ads/AdsterraAds';
 
 export const ToolDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -31,7 +32,7 @@ export const ToolDetailPage: React.FC = () => {
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <SeoHead
         title={tool.seoTitle}
         description={tool.seoDescription}
@@ -94,12 +95,15 @@ export const ToolDetailPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Main Calculator Card */}
-      <section className="rmb-card p-5 sm:p-7">
-        <CalculatorRenderer slug={tool.slug} />
-      </section>
+      {/* Main Content + Optional Wide Desktop Sidebar */}
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:items-start xl:gap-8">
+        <div className="min-w-0">
+          {/* Main Calculator Card (Protected - No Ads Inside) */}
+          <section className="rmb-card p-5 sm:p-7">
+            <CalculatorRenderer slug={tool.slug} />
+          </section>
 
-      {/* Formula Reference & Worked Example */}
+          {/* Formula Reference & Worked Example */}
       <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="rmb-card p-6">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#312E81] dark:text-indigo-300">
@@ -133,6 +137,12 @@ export const ToolDetailPage: React.FC = () => {
           </p>
         </div>
       </section>
+
+      <ResponsiveBannerSlot
+        desktopPlacement="300x250_1"
+        mobilePlacement="320x50_1"
+        className="mt-10"
+      />
 
       {/* FAQs */}
       <section className="mt-10">
@@ -193,6 +203,12 @@ export const ToolDetailPage: React.FC = () => {
           </div>
         </section>
       )}
+        </div>
+
+        <aside aria-label="Sidebar Advertisement" className="hidden xl:block">
+          <DesktopSidebarAdSlot placementId="160x600_1" />
+        </aside>
+      </div>
     </div>
   );
 };

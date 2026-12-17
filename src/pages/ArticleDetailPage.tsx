@@ -8,6 +8,7 @@ import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { FaqAccordion } from '../components/common/FaqAccordion';
 import { ToolCard } from '../components/common/ToolCard';
 import { NotFoundPage } from './TrustPages';
+import { AdsterraNativeBanner, DesktopSidebarAdSlot } from '../components/ads/AdsterraAds';
 
 export const ArticleDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -26,7 +27,7 @@ export const ArticleDetailPage: React.FC = () => {
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <SeoHead
         title={article.seoTitle}
         description={article.seoDescription}
@@ -58,7 +59,9 @@ export const ArticleDetailPage: React.FC = () => {
         ]}
       />
 
-      <article className="rmb-card p-6 sm:p-10">
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:items-start xl:gap-8">
+        <div className="min-w-0">
+          <article className="rmb-card p-6 sm:p-10">
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#64708A] dark:text-slate-400">
           <span className="font-semibold text-[#2563EB] dark:text-blue-400">{article.category}</span>
           <span aria-hidden="true">·</span>
@@ -154,6 +157,8 @@ export const ArticleDetailPage: React.FC = () => {
         </div>
       </article>
 
+      <AdsterraNativeBanner className="mt-10" />
+
       {/* FAQs */}
       {article.faqs.length > 0 && (
         <section className="mt-10">
@@ -207,6 +212,12 @@ export const ArticleDetailPage: React.FC = () => {
           </div>
         </section>
       )}
+        </div>
+
+        <aside aria-label="Sidebar Advertisement" className="hidden xl:block">
+          <DesktopSidebarAdSlot placementId="160x300_1" />
+        </aside>
+      </div>
     </div>
   );
 };
