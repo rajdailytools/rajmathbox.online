@@ -21,7 +21,17 @@ import {
   VolumeWidget,
 } from './FinanceGeometryTools';
 
-export const CalculatorRenderer: React.FC<{ slug: string }> = ({ slug }) => {
+interface CalculatorRendererProps {
+  slug: string;
+  defaultCurrency?: string;
+  defaultUnit?: string;
+}
+
+export const CalculatorRenderer: React.FC<CalculatorRendererProps> = ({
+  slug,
+  defaultCurrency,
+  defaultUnit,
+}) => {
   switch (slug) {
     case 'percentage-calculator':
       return <PercentageCalculatorWidget />;
@@ -50,15 +60,15 @@ export const CalculatorRenderer: React.FC<{ slug: string }> = ({ slug }) => {
     case 'ratio-and-proportion-calculator':
       return <RatioProportionWidget />;
     case 'profit-and-loss-calculator':
-      return <ProfitLossWidget />;
+      return <ProfitLossWidget defaultCurrency={defaultCurrency} />;
     case 'simple-and-compound-interest-calculator':
-      return <InterestWidget />;
+      return <InterestWidget defaultCurrency={defaultCurrency} />;
     case 'area-and-perimeter-calculator':
-      return <AreaPerimeterWidget />;
+      return <AreaPerimeterWidget defaultUnit={defaultUnit} />;
     case 'volume-calculator':
-      return <VolumeWidget />;
+      return <VolumeWidget defaultUnit={defaultUnit} />;
     case 'geometry-calculator':
-      return <GeometryWidget />;
+      return <GeometryWidget defaultUnit={defaultUnit} />;
     default:
       return null;
   }

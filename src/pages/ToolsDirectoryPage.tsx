@@ -1,189 +1,219 @@
 import React, { useMemo, useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
-import { ArrowRight, Search } from 'lucide-react';
-import { MATH_TOOLS, TOOL_CATEGORIES } from '../data/toolsCatalog';
-import { ToolCategoryId } from '../types/math';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Bookmark, LayoutGrid, CircleDot } from 'lucide-react';
+import { MATH_TOOLS } from '../data/toolsCatalog';
+import { MATH_CATEGORIES } from '../data/categoriesCatalog';
 import { useAppContext } from '../context/AppContext';
+import { CategorySlug } from '../types/math';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { ToolCard } from '../components/common/ToolCard';
-import { ToolIcon } from '../components/common/ToolIcon';
+import { AdvancedSearchBar, SortOption } from '../components/common/AdvancedSearchBar';
 import { ResponsiveBannerSlot } from '../components/ads/AdsterraAds';
 
-export const ToolsDirectoryPage: React.FC<{ initialTab?: 'tools' | 'categories' }> = ({
-  initialTab = 'tools',
+interface ToolsDirectoryPageProps {
+  initialMode?: 'all' | 'saved';
+}
+
+export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({
+  initialMode = 'all',
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { bookmarks } = useAppContext();
 
-  const paramCat = (searchParams.get('category') as ToolCategoryId | 'all' | 'saved') || 'all';
-  const paramQ = searchParams.get('q') || '';
-  const [query, setQuery] = useState(paramQ);
+  const initialCat = (searchParams.get('category') as CategorySlug | 'all') || 'all';
+  const initialQ = searchParams.get('q') || '';
 
-  const selectedCategory = paramCat;
+  const [query, setQuery] = useState(initialQ);
+  const [selectedCategory, setSelectedCategory] = useState<CategorySlug | 'all'>(
+    MATH_CATEGORIES.some((c) => c.slug === initialCat) ? initialCat : 'all'
+  );
+  const [sortBy, setSortBy] = useState<SortOption>('popular');
+  const [viewMode, setViewMode] = useState<'grid' | 'circular'>('grid');
 
-  const filteredTools = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return MATH_TOOLS.filter((tool) => {
-      const catMatch =
-        selectedCategory === 'all'
-          ? true
-          : selectedCategory === 'saved'
-            ? bookmarks.includes(tool.slug)
-            : tool.category === selectedCategory;
-      const qMatch =
-        !q ||
-        tool.name.toLowerCase().includes(q) ||
-        tool.description.toLowerCase().includes(q) ||
-        tool.categoryLabel.toLowerCase().includes(q);
-      return catMatch && qMatch;
-    });
-  }, [selectedCategory, query, bookmarks]);
+  const isSavedView = initialMode === 'saved';
 
-  const setCat = (cat: string) => {
+  const handleCategoryChange = (cat: CategorySlug | 'all') => {
+    setSelectedCategory(cat);
     const next = new URLSearchParams(searchParams);
     if (cat === 'all') next.delete('category');
     else next.set('category', cat);
-    setSearchParams(next);
+    setSearchParams(next, { replace: true });
   };
 
+  const filteredTools = useMemo(() => {
+    const base = isSavedView
+      ? MATH_TOOLS.filter((t) => bookmarks.includes(t.slug))
+      : MATH_TOOLS;
+
+    const q = query.trim().toLowerCase();
+    const list = base.filter((t) => {
+      if (selectedCategory !== 'all' && !t.categorySlugs.includes(selectedCategory)) {
+        return false;
+      }
+      if (!q) return true;
+      const catNames = t.categorySlugs
+        .map((s) => MATH_CATEGORIES.find((c) => c.slug === s)?.name ?? '')
+        .join(' ');
+      return `${t.name} ${t.shortName} ${t.description} ${t.categoryLabel} ${catNames} ${t.keywords.join(' ')}`
+        .toLowerCase()
+        .includes(q);
+    });
+
+    const sorted = [...list];
+    if (sortBy === 'alpha-asc') sorted.sort((a, b) => a.name.localeCompare(b.name));
+    if (sortBy === 'alpha-desc') sorted.sort((a, b) => b.name.localeCompare(a.name));
+    if (sortBy === 'popular') sorted.sort((a, b) => Number(Boolean(b.popular)) - Number(Boolean(a.popular)));
+    if (sortBy === 'recent') sorted.sort((a, b) => Number(Boolean(b.recentlyAdded)) - Number(Boolean(a.recentlyAdded)));
+    return sorted;
+  }, [isSavedView, bookmarks, query, selectedCategory, sortBy]);
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <SeoHead
         title={
-          initialTab === 'categories'
-            ? 'Math Tool Categories – Browse All Calculators | RajMathBox'
-            : 'All 18 Free Mathematics Calculators & Tools | RajMathBox'
+          isSavedView
+            ? 'Saved Math Tools | RajMathBox'
+            : 'All 18 Free Online Mathematics Calculators & Tools | RajMathBox'
         }
-        description="Browse all 18 online mathematics calculators at RajMathBox: percentages, fractions, scientific calculator, algebra, linear & quadratic equations, LCM, HCF, geometry, and interest."
-        path={initialTab === 'categories' ? '/categories' : '/tools'}
+        description="Search, filter, and launch all 18 free online mathematics calculators across percentages, fractions, algebra, equations, geometry, number theory, and financial math."
+        path={isSavedView ? '/saved' : '/tools'}
       />
 
       <Breadcrumbs
         items={[
           { label: 'Home', to: '/' },
-          { label: initialTab === 'categories' ? 'Categories' : 'Math Tools' },
+          { label: isSavedView ? 'Saved Tools' : 'Math Tools' },
         ]}
       />
 
-      <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-        <div>
-          <h1 className="font-display text-3xl font-extrabold text-[#18213B] sm:text-4xl dark:text-white">
-            {initialTab === 'categories' ? 'Mathematics Categories & Tools' : 'All Mathematics Calculators'}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#64708A] sm:text-base dark:text-slate-400">
-            Explore all 18 client-side calculators with instant results, formulas, and step-by-step explanations.
-          </p>
+      <div className="mb-7 rounded-3xl bg-gradient-to-br from-[#F5F0FF] via-[#EFF6FF] to-[#FFF7ED] p-6 sm:p-8 dark:from-[#161A36] dark:via-[#141833] dark:to-[#1E1636]">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h1 className="font-display text-3xl font-extrabold text-[#172554] sm:text-4xl dark:text-white">
+              {isSavedView ? 'Saved Math Tools' : 'All Math Tools & Calculators'}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5B6B8C] sm:text-base dark:text-slate-300">
+              {isSavedView
+                ? 'Quick access to the calculators you bookmarked on this device.'
+                : `Browse and filter all ${MATH_TOOLS.length} free browser-based calculators across ${MATH_CATEGORIES.length} categories.`}
+            </p>
+          </div>
+
+          <div className="inline-flex self-start rounded-full border border-[#E4E8F5] bg-white p-1 dark:border-[#2A3261] dark:bg-[#0D1024]">
+            <button
+              type="button"
+              onClick={() => setViewMode('grid')}
+              aria-pressed={viewMode === 'grid'}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                viewMode === 'grid'
+                  ? 'bg-[#6D28D9] text-white'
+                  : 'text-[#5B6B8C] hover:text-[#172554] dark:text-slate-400'
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span>Cards</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('circular')}
+              aria-pressed={viewMode === 'circular'}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                viewMode === 'circular'
+                  ? 'bg-[#6D28D9] text-white'
+                  : 'text-[#5B6B8C] hover:text-[#172554] dark:text-slate-400'
+              }`}
+            >
+              <CircleDot className="h-3.5 w-3.5" />
+              <span>Icons</span>
+            </button>
+          </div>
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64708A]" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter calculators..."
-            aria-label="Filter calculators"
-            className="rmb-input w-full py-2.5 pr-4 pl-10 text-sm"
+        <div className="mt-6">
+          <AdvancedSearchBar
+            mode="controlled"
+            query={query}
+            onQueryChange={setQuery}
+            selectedCategory={selectedCategory}
+            onCategoryChange={handleCategoryChange}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+            resultCount={filteredTools.length}
           />
         </div>
       </div>
 
-      {initialTab === 'categories' && (
-        <div className="mb-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {TOOL_CATEGORIES.map((cat) => {
-            const toolsInCat = MATH_TOOLS.filter((t) => t.category === cat.id);
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setCat(cat.id)}
-                className={`rmb-card group flex flex-col justify-between p-5 text-left transition-all hover:-translate-y-0.5 ${
-                  selectedCategory === cat.id ? 'border-[#2563EB] ring-2 ring-[#2563EB]/20' : ''
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between">
-                    <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${cat.accentClass}`}>
-                      <ToolIcon name={cat.iconName} className="h-5 w-5" />
-                    </span>
-                    <span className="text-xs font-semibold text-[#64708A] dark:text-slate-400">
-                      {toolsInCat.length} Tools
-                    </span>
-                  </div>
-                  <h2 className="mt-4 font-display text-lg font-bold text-[#18213B] dark:text-white">
-                    {cat.name}
-                  </h2>
-                  <p className="mt-1.5 text-sm text-[#64708A] dark:text-slate-400">{cat.description}</p>
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t border-[#DFE5F2] pt-3 text-xs font-semibold text-[#312E81] dark:border-slate-800 dark:text-indigo-300">
-                  <span>Show {toolsInCat.length} Tools Below</span>
-                  <ArrowRight className="h-4 w-4" />
-                </div>
-              </button>
-            );
-          })}
+      {/* Category Quick Filter Row */}
+      {!isSavedView && (
+        <div className="no-scrollbar mb-6 flex items-center gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            onClick={() => handleCategoryChange('all')}
+            className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${
+              selectedCategory === 'all'
+                ? 'border-[#6D28D9] bg-[#6D28D9] text-white'
+                : 'border-[#E4E8F5] bg-white text-[#172554] hover:border-[#6D28D9]/40 dark:border-[#2A3261] dark:bg-[#161A36] dark:text-slate-200'
+            }`}
+          >
+            All ({MATH_TOOLS.length})
+          </button>
+          {MATH_CATEGORIES.map((cat) => (
+            <button
+              key={cat.slug}
+              type="button"
+              onClick={() => handleCategoryChange(cat.slug)}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                selectedCategory === cat.slug
+                  ? 'border-[#6D28D9] bg-[#6D28D9] text-white'
+                  : 'border-[#E4E8F5] bg-white text-[#172554] hover:border-[#6D28D9]/40 dark:border-[#2A3261] dark:bg-[#161A36] dark:text-slate-200'
+              }`}
+            >
+              {cat.shortName}
+            </button>
+          ))}
         </div>
       )}
 
-      {/* Category Filter Tabs */}
-      <div className="mb-7 flex flex-wrap gap-2 rounded-xl border border-[#DFE5F2] bg-white p-1.5 dark:border-slate-800 dark:bg-[#131A2F]">
-        <button
-          type="button"
-          onClick={() => setCat('all')}
-          className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-            selectedCategory === 'all'
-              ? 'bg-[#312E81] text-white dark:bg-[#2563EB]'
-              : 'text-[#64708A] hover:text-[#18213B] dark:text-slate-400'
-          }`}
-        >
-          All Tools ({MATH_TOOLS.length})
-        </button>
-        {TOOL_CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            onClick={() => setCat(cat.id)}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-              selectedCategory === cat.id
-                ? 'bg-[#312E81] text-white dark:bg-[#2563EB]'
-                : 'text-[#64708A] hover:text-[#18213B] dark:text-slate-400'
-            }`}
-          >
-            {cat.name}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => setCat('saved')}
-          className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-            selectedCategory === 'saved'
-              ? 'bg-[#F5B82E] text-[#18213B]'
-              : 'text-[#64708A] hover:text-[#18213B] dark:text-slate-400'
-          }`}
-        >
-          Saved ({bookmarks.length})
-        </button>
-      </div>
-
-      {filteredTools.length === 0 ? (
+      {/* Results */}
+      {isSavedView && bookmarks.length === 0 ? (
         <div className="rmb-card p-10 text-center">
-          <p className="font-display text-lg font-bold text-[#18213B] dark:text-white">
-            No matching calculators found
+          <Bookmark className="mx-auto h-10 w-10 text-[#6D28D9]/50" />
+          <h2 className="mt-3 font-display text-lg font-extrabold text-[#172554] dark:text-white">
+            No saved tools yet
+          </h2>
+          <p className="mt-1.5 text-sm text-[#5B6B8C] dark:text-slate-400">
+            Tap the bookmark icon on any calculator to keep it handy here.
           </p>
-          <p className="mt-1 text-sm text-[#64708A] dark:text-slate-400">
-            Try clearing your filter or browsing all 18 math tools.
+          <Link
+            to="/tools"
+            className="rmb-btn-orange mt-5 inline-flex items-center rounded-full px-6 py-2.5 text-sm font-extrabold text-white"
+          >
+            Browse All {MATH_TOOLS.length} Tools
+          </Link>
+        </div>
+      ) : filteredTools.length === 0 ? (
+        <div className="rmb-card p-10 text-center">
+          <p className="font-display text-base font-bold text-[#172554] dark:text-white">
+            No calculators matched your search or filter.
           </p>
           <button
             type="button"
             onClick={() => {
               setQuery('');
-              setCat('all');
+              handleCategoryChange('all');
+              setSortBy('popular');
             }}
-            className="mt-4 rounded-xl bg-[#312E81] px-5 py-2 text-sm font-semibold text-white hover:bg-[#2563EB]"
+            className="mt-4 rounded-full bg-[#F5F0FF] px-5 py-2 text-xs font-bold text-[#6D28D9] hover:bg-[#EDE9FE]"
           >
-            Reset Filters
+            Clear All Filters
           </button>
+        </div>
+      ) : viewMode === 'circular' ? (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {filteredTools.map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} variant="circular" />
+          ))}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -198,24 +228,6 @@ export const ToolsDirectoryPage: React.FC<{ initialTab?: 'tools' | 'categories' 
         mobilePlacement="320x50_1"
         className="mt-10"
       />
-
-      <div className="mt-10 rounded-2xl border border-[#DFE5F2] bg-white p-6 sm:flex sm:items-center sm:justify-between dark:border-slate-800 dark:bg-[#131A2F]">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#18213B] dark:text-white">
-            Want to learn the formulas behind these tools?
-          </h2>
-          <p className="mt-1 text-sm text-[#64708A] dark:text-slate-400">
-            Read our 30 step-by-step mathematics articles covering arithmetic, algebra, geometry, and exam prep.
-          </p>
-        </div>
-        <Link
-          to="/articles"
-          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#312E81] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2563EB] sm:mt-0 whitespace-nowrap"
-        >
-          <span>Read Math Articles</span>
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
     </div>
   );
 };

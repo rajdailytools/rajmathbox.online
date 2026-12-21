@@ -1,4 +1,4 @@
-import { MathToolMeta, ToolCategoryMeta } from '../types/math';
+import { CategorySlug, MathToolMeta, ToolCategoryMeta } from '../types/math';
 
 export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
   {
@@ -6,39 +6,39 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'Arithmetic & Percentages',
     description: 'Percentages, exact fractions, averages, and scientific calculations.',
     iconName: 'Percent',
-    accentClass: 'text-[#312E81] bg-[#312E81]/10 dark:text-indigo-300 dark:bg-indigo-500/15',
+    accentClass: 'text-[#6D28D9] bg-[#F5F0FF] dark:text-purple-300 dark:bg-purple-500/15',
   },
   {
     id: 'algebra-equations',
     name: 'Algebra & Equations',
     description: 'Simplify expressions, solve linear equations, and compute quadratic roots.',
     iconName: 'Sigma',
-    accentClass: 'text-[#2563EB] bg-[#2563EB]/10 dark:text-blue-300 dark:bg-blue-500/15',
+    accentClass: 'text-[#2563EB] bg-[#EFF6FF] dark:text-blue-300 dark:bg-blue-500/15',
   },
   {
     id: 'number-theory',
     name: 'Number Theory',
     description: 'LCM, HCF/GCD, prime checks, and full integer factorization.',
     iconName: 'Hash',
-    accentClass: 'text-[#7C3AED] bg-[#7C3AED]/10 dark:text-violet-300 dark:bg-violet-500/15',
+    accentClass: 'text-[#059669] bg-[#ECFDF5] dark:text-emerald-300 dark:bg-emerald-500/15',
   },
   {
     id: 'ratios-finance',
     name: 'Ratios & Finance',
     description: 'Ratios, proportions, profit & loss, simple and compound interest.',
     iconName: 'TrendingUp',
-    accentClass: 'text-amber-700 bg-[#F5B82E]/20 dark:text-amber-300 dark:bg-amber-500/15',
+    accentClass: 'text-[#EA580C] bg-[#FFF7ED] dark:text-orange-300 dark:bg-orange-500/15',
   },
   {
     id: 'geometry-mensuration',
     name: 'Geometry & Mensuration',
     description: '2D area & perimeter, 3D solid volumes, angles, and coordinate geometry.',
     iconName: 'Shapes',
-    accentClass: 'text-emerald-700 bg-emerald-500/10 dark:text-emerald-300 dark:bg-emerald-500/15',
+    accentClass: 'text-[#0891B2] bg-[#ECFEFF] dark:text-cyan-300 dark:bg-cyan-500/15',
   },
 ];
 
-export const MATH_TOOLS: MathToolMeta[] = [
+const RAW_TOOLS: Omit<MathToolMeta, 'categorySlugs' | 'keywords' | 'popular' | 'recentlyAdded' | 'orbGradient' | 'orbShadow'>[] = [
   {
     id: 'percentage-calculator',
     slug: 'percentage-calculator',
@@ -72,7 +72,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['fraction-calculator', 'profit-and-loss-calculator', 'ratio-and-proportion-calculator'],
-    relatedArticleSlugs: ['percentage-meaning-and-calculation', 'profit-and-loss-mathematics', 'fractions-vs-decimals'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'fraction-calculator',
@@ -107,7 +107,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['percentage-calculator', 'lcm-calculator', 'hcf-gcd-calculator'],
-    relatedArticleSlugs: ['how-to-calculate-fractions', 'fractions-vs-decimals', 'hcf-and-lcm-complete-guide'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'scientific-calculator',
@@ -142,7 +142,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['percentage-calculator', 'algebra-calculator', 'geometry-calculator'],
-    relatedArticleSlugs: ['bodmas-rule-explained', 'trigonometry-basics-and-formulas', 'basic-mathematics-formulas'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'average-calculator',
@@ -172,7 +172,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['percentage-calculator', 'ratio-and-proportion-calculator', 'scientific-calculator'],
-    relatedArticleSlugs: ['average-formula-and-examples', 'statistics-mean-median-and-mode', 'basic-mathematics-formulas'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'algebra-calculator',
@@ -202,7 +202,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['simplifying-expressions-calculator', 'equation-solver', 'quadratic-equation-solver'],
-    relatedArticleSlugs: ['important-algebra-formulas', 'algebraic-expressions-and-identities', 'how-to-solve-linear-equations'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'equation-solver',
@@ -233,7 +233,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['quadratic-equation-solver', 'algebra-calculator', 'simplifying-expressions-calculator'],
-    relatedArticleSlugs: ['how-to-solve-linear-equations', 'important-algebra-formulas', 'algebraic-expressions-and-identities'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'quadratic-equation-solver',
@@ -263,7 +263,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['equation-solver', 'algebra-calculator', 'simplifying-expressions-calculator'],
-    relatedArticleSlugs: ['quadratic-equations-explained', 'important-algebra-formulas', 'how-to-solve-linear-equations'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'simplifying-expressions-calculator',
@@ -293,7 +293,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['algebra-calculator', 'equation-solver', 'quadratic-equation-solver'],
-    relatedArticleSlugs: ['algebraic-expressions-and-identities', 'important-algebra-formulas', 'bodmas-rule-explained'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'lcm-calculator',
@@ -323,7 +323,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['hcf-gcd-calculator', 'fraction-calculator', 'factorization-calculator'],
-    relatedArticleSlugs: ['hcf-and-lcm-complete-guide', 'factors-and-multiples-explained', 'how-to-calculate-fractions'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'hcf-gcd-calculator',
@@ -353,7 +353,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['lcm-calculator', 'factorization-calculator', 'fraction-calculator'],
-    relatedArticleSlugs: ['hcf-and-lcm-complete-guide', 'factors-and-multiples-explained', 'divisibility-rules-from-2-to-11'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'prime-number-checker',
@@ -383,7 +383,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['factorization-calculator', 'hcf-gcd-calculator', 'lcm-calculator'],
-    relatedArticleSlugs: ['what-are-prime-numbers', 'divisibility-rules-from-2-to-11', 'number-system-complete-guide'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'factorization-calculator',
@@ -413,7 +413,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['prime-number-checker', 'lcm-calculator', 'hcf-gcd-calculator'],
-    relatedArticleSlugs: ['factors-and-multiples-explained', 'what-are-prime-numbers', 'hcf-and-lcm-complete-guide'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'ratio-and-proportion-calculator',
@@ -443,7 +443,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['percentage-calculator', 'fraction-calculator', 'average-calculator'],
-    relatedArticleSlugs: ['ratio-and-proportion-explained', 'fractions-vs-decimals', 'percentage-meaning-and-calculation'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'profit-and-loss-calculator',
@@ -473,7 +473,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['percentage-calculator', 'simple-and-compound-interest-calculator', 'ratio-and-proportion-calculator'],
-    relatedArticleSlugs: ['profit-and-loss-mathematics', 'percentage-meaning-and-calculation', 'simple-interest-vs-compound-interest'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'simple-and-compound-interest-calculator',
@@ -503,7 +503,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['profit-and-loss-calculator', 'percentage-calculator', 'scientific-calculator'],
-    relatedArticleSlugs: ['simple-interest-vs-compound-interest', 'percentage-meaning-and-calculation', 'basic-mathematics-formulas'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'area-and-perimeter-calculator',
@@ -533,7 +533,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['volume-calculator', 'geometry-calculator', 'scientific-calculator'],
-    relatedArticleSlugs: ['area-and-perimeter-formulas', 'geometry-basic-concepts-and-formulas', 'mensuration-formulas-for-exams'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'volume-calculator',
@@ -563,7 +563,7 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['area-and-perimeter-calculator', 'geometry-calculator', 'scientific-calculator'],
-    relatedArticleSlugs: ['volume-formulas-for-3d-shapes', 'mensuration-formulas-for-exams', 'area-and-perimeter-formulas'],
+    relatedArticleSlugs: [],
   },
   {
     id: 'geometry-calculator',
@@ -593,10 +593,158 @@ export const MATH_TOOLS: MathToolMeta[] = [
       },
     ],
     relatedToolSlugs: ['area-and-perimeter-calculator', 'volume-calculator', 'scientific-calculator'],
-    relatedArticleSlugs: ['geometry-basic-concepts-and-formulas', 'trigonometry-basics-and-formulas', 'area-and-perimeter-formulas'],
+    relatedArticleSlugs: [],
   },
 ];
 
+const TOOL_ENRICHMENTS: Record<
+  string,
+  {
+    categorySlugs: CategorySlug[];
+    keywords: string[];
+    popular?: boolean;
+    recentlyAdded?: boolean;
+    orbGradient: string;
+    orbShadow: string;
+  }
+> = {
+  'percentage-calculator': {
+    categorySlugs: ['basic-math-calculators', 'percentage-and-ratio-tools', 'fraction-and-decimal-tools', 'statistics-tools', 'probability-tools', 'financial-math-calculators'],
+    keywords: ['percent', '%', 'increase', 'decrease', 'discount', 'change', 'difference', 'markup', 'growth'],
+    popular: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #FDE047 0%, #F59E0B 55%, #D97706 100%)',
+    orbShadow: 'rgba(245, 158, 11, 0.48)',
+  },
+  'fraction-calculator': {
+    categorySlugs: ['basic-math-calculators', 'fraction-and-decimal-tools', 'probability-tools', 'educational-math-tools'],
+    keywords: ['fraction', 'mixed number', 'numerator', 'denominator', 'simplify', 'add fractions', 'divide fractions'],
+    popular: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #38BDF8 0%, #0284C7 55%, #0369A1 100%)',
+    orbShadow: 'rgba(2, 132, 199, 0.48)',
+  },
+  'scientific-calculator': {
+    categorySlugs: ['basic-math-calculators', 'trigonometry-tools', 'calculus-tools', 'probability-tools', 'educational-math-tools'],
+    keywords: ['scientific', 'sin', 'cos', 'tan', 'log', 'ln', 'sqrt', 'factorial', 'pi', 'deg', 'rad', 'bodmas', 'pemdas'],
+    popular: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #60A5FA 0%, #2563EB 52%, #1D4ED8 100%)',
+    orbShadow: 'rgba(37, 99, 235, 0.5)',
+  },
+  'average-calculator': {
+    categorySlugs: ['basic-math-calculators', 'statistics-tools', 'educational-math-tools'],
+    keywords: ['average', 'mean', 'median', 'mode', 'range', 'sum', 'statistics', 'min', 'max'],
+    recentlyAdded: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #F472B6 0%, #EC4899 50%, #BE185D 100%)',
+    orbShadow: 'rgba(236, 72, 153, 0.48)',
+  },
+  'algebra-calculator': {
+    categorySlugs: ['algebra-tools', 'equation-and-formula-solvers', 'calculus-tools'],
+    keywords: ['algebra', 'expand', 'simplify', 'polynomial', 'evaluate', 'brackets', 'like terms'],
+    popular: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #D8B4FE 0%, #7C3AED 52%, #5B21B6 100%)',
+    orbShadow: 'rgba(124, 58, 237, 0.48)',
+  },
+  'equation-solver': {
+    categorySlugs: ['algebra-tools', 'equation-and-formula-solvers', 'educational-math-tools'],
+    keywords: ['equation', 'solver', 'linear', 'solve for x', 'unknown', 'variable', 'steps'],
+    popular: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #93C5FD 0%, #2563EB 48%, #6D28D9 100%)',
+    orbShadow: 'rgba(79, 70, 229, 0.48)',
+  },
+  'quadratic-equation-solver': {
+    categorySlugs: ['algebra-tools', 'equation-and-formula-solvers', 'calculus-tools', 'educational-math-tools'],
+    keywords: ['quadratic', 'parabola', 'vertex', 'discriminant', 'roots', 'complex', 'ax2+bx+c'],
+    popular: true,
+    recentlyAdded: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #E879F9 0%, #9333EA 50%, #6D28D9 100%)',
+    orbShadow: 'rgba(147, 51, 234, 0.48)',
+  },
+  'simplifying-expressions-calculator': {
+    categorySlugs: ['algebra-tools', 'equation-and-formula-solvers'],
+    keywords: ['simplify', 'expression', 'combine', 'like terms', 'polynomial', 'expand'],
+    recentlyAdded: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #C084FC 0%, #8B5CF6 52%, #EC4899 100%)',
+    orbShadow: 'rgba(139, 92, 246, 0.48)',
+  },
+  'lcm-calculator': {
+    categorySlugs: ['arithmetic-and-number-tools', 'fraction-and-decimal-tools'],
+    keywords: ['lcm', 'least common multiple', 'lowest common multiple', 'lcd', 'multiples'],
+    orbGradient: 'radial-gradient(circle at 32% 28%, #6EE7B7 0%, #10B981 52%, #047857 100%)',
+    orbShadow: 'rgba(16, 185, 129, 0.48)',
+  },
+  'hcf-gcd-calculator': {
+    categorySlugs: ['arithmetic-and-number-tools', 'fraction-and-decimal-tools'],
+    keywords: ['hcf', 'gcd', 'gcf', 'greatest common divisor', 'highest common factor', 'euclidean', 'coprime'],
+    orbGradient: 'radial-gradient(circle at 32% 28%, #5EEAD4 0%, #0D9488 52%, #115E59 100%)',
+    orbShadow: 'rgba(13, 148, 136, 0.48)',
+  },
+  'prime-number-checker': {
+    categorySlugs: ['arithmetic-and-number-tools', 'educational-math-tools'],
+    keywords: ['prime', 'composite', 'primality', 'divisor', 'number theory', 'integer'],
+    recentlyAdded: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #67E8F9 0%, #06B6D4 52%, #0E7490 100%)',
+    orbShadow: 'rgba(6, 182, 212, 0.48)',
+  },
+  'factorization-calculator': {
+    categorySlugs: ['arithmetic-and-number-tools', 'educational-math-tools'],
+    keywords: ['factor', 'factorization', 'prime factors', 'divisors', 'tree', 'exponents'],
+    orbGradient: 'radial-gradient(circle at 32% 28%, #86EFAC 0%, #16A34A 52%, #166534 100%)',
+    orbShadow: 'rgba(22, 163, 74, 0.46)',
+  },
+  'ratio-and-proportion-calculator': {
+    categorySlugs: ['percentage-and-ratio-tools', 'statistics-tools', 'probability-tools', 'equation-and-formula-solvers', 'unit-converters', 'financial-math-calculators'],
+    keywords: ['ratio', 'proportion', 'scale', 'cross multiply', 'simplify ratio', 'a:b=c:d'],
+    orbGradient: 'radial-gradient(circle at 32% 28%, #FCD34D 0%, #F97316 55%, #C2410C 100%)',
+    orbShadow: 'rgba(249, 115, 22, 0.48)',
+  },
+  'profit-and-loss-calculator': {
+    categorySlugs: ['percentage-and-ratio-tools', 'financial-math-calculators'],
+    keywords: ['profit', 'loss', 'cost price', 'selling price', 'margin', 'cp', 'sp', 'finance', 'business'],
+    popular: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #F9A8D4 0%, #EC4899 52%, #9D174D 100%)',
+    orbShadow: 'rgba(236, 72, 153, 0.48)',
+  },
+  'simple-and-compound-interest-calculator': {
+    categorySlugs: ['financial-math-calculators', 'unit-converters'],
+    keywords: ['simple interest', 'compound interest', 'si', 'ci', 'principal', 'rate', 'apy', 'compounding', 'finance'],
+    popular: true,
+    recentlyAdded: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #A5B4FC 0%, #4F46E5 52%, #312E81 100%)',
+    orbShadow: 'rgba(79, 70, 229, 0.5)',
+  },
+  'area-and-perimeter-calculator': {
+    categorySlugs: ['geometry-tools', 'measurement-tools', 'unit-converters'],
+    keywords: ['area', 'perimeter', 'circumference', 'rectangle', 'square', 'triangle', 'circle', 'heron', 'trapezoid'],
+    orbGradient: 'radial-gradient(circle at 32% 28%, #FDBA74 0%, #F97316 52%, #EA580C 100%)',
+    orbShadow: 'rgba(249, 115, 22, 0.48)',
+  },
+  'volume-calculator': {
+    categorySlugs: ['geometry-tools', 'measurement-tools', 'unit-converters'],
+    keywords: ['volume', 'surface area', '3d', 'cube', 'cuboid', 'cylinder', 'cone', 'sphere', 'hemisphere'],
+    recentlyAdded: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #67E8F9 0%, #0284C7 52%, #1E3A8A 100%)',
+    orbShadow: 'rgba(2, 132, 199, 0.48)',
+  },
+  'geometry-calculator': {
+    categorySlugs: ['geometry-tools', 'trigonometry-tools', 'measurement-tools', 'unit-converters', 'educational-math-tools'],
+    keywords: ['geometry', 'pythagoras', 'right triangle', 'circle sector', 'arc', 'polygon', 'coordinate', 'distance', 'midpoint', 'angles'],
+    popular: true,
+    orbGradient: 'radial-gradient(circle at 32% 28%, #FDE68A 0%, #EA580C 52%, #9A3412 100%)',
+    orbShadow: 'rgba(234, 88, 12, 0.48)',
+  },
+};
+
+export const MATH_TOOLS: MathToolMeta[] = RAW_TOOLS.map((tool) => {
+  const enrichment = TOOL_ENRICHMENTS[tool.slug];
+  return {
+    ...tool,
+    ...enrichment,
+  };
+});
+
 export function getToolBySlug(slug: string): MathToolMeta | undefined {
   return MATH_TOOLS.find((t) => t.slug === slug);
+}
+
+export function getToolsForCategory(slug: CategorySlug): MathToolMeta[] {
+  return MATH_TOOLS.filter((t) => t.categorySlugs.includes(slug));
 }

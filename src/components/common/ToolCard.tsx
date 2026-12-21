@@ -3,67 +3,145 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark } from 'lucide-react';
 import { MathToolMeta } from '../../types/math';
 import { useAppContext } from '../../context/AppContext';
-import { ToolIcon } from './ToolIcon';
+import { CircularOrb } from './CircularOrb';
 
-export const ToolCard: React.FC<{ tool: MathToolMeta }> = ({ tool }) => {
+interface ToolCardProps {
+  tool: MathToolMeta;
+  variant?: 'default' | 'circular' | 'pill';
+  querySuffix?: string;
+}
+
+export const ToolCard: React.FC<ToolCardProps> = ({
+  tool,
+  variant = 'default',
+  querySuffix = '',
+}) => {
   const { isBookmarked, toggleBookmark } = useAppContext();
   const saved = isBookmarked(tool.slug);
+  const targetHref = `/tools/${tool.slug}${querySuffix}`;
 
-  return (
-    <div className="rmb-card group flex flex-col justify-between p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/45 dark:hover:border-blue-500/45">
-      <div>
-        {/* Top Row: Icon + Category Label + Bookmark */}
-        <div className="flex items-start justify-between gap-3">
-          <Link
-            to={`/tools/${tool.slug}`}
-            aria-label={tool.name}
-            className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#312E81]/[0.08] text-[#312E81] transition-colors group-hover:bg-[#312E81] group-hover:text-white dark:bg-indigo-500/15 dark:text-indigo-300 dark:group-hover:bg-[#2563EB] dark:group-hover:text-white"
-          >
-            <ToolIcon name={tool.iconName} className="h-5 w-5" />
+  if (variant === 'pill') {
+    return (
+      <Link
+        to={targetHref}
+        className="rmb-pill-card group flex min-w-[210px] items-center justify-between gap-3 rounded-full px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6D28D9]/40 hover:shadow-[0_12px_26px_-10px_rgba(109,40,217,0.28)]"
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <CircularOrb
+            gradient={tool.orbGradient}
+            shadow={tool.orbShadow}
+            iconName={tool.iconName}
+            size="sm"
+          />
+          <span className="truncate font-display text-sm font-bold text-[#172554] dark:text-white">
+            {tool.name}
+          </span>
+        </div>
+        <span
+          aria-hidden="true"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FDE047] to-[#F59E0B] text-[#172554] shadow-sm transition-transform duration-200 group-hover:translate-x-0.5"
+        >
+          <ArrowRight className="h-4 w-4 stroke-[2.5]" />
+        </span>
+      </Link>
+    );
+  }
+
+  if (variant === 'circular') {
+    return (
+      <div className="group flex flex-col items-center rounded-3xl border border-transparent px-3 py-4 text-center transition-all duration-200 hover:border-[#E4E8F5] hover:bg-white hover:shadow-[0_12px_30px_-12px_rgba(109,40,217,0.18)] dark:hover:border-[#2A3261] dark:hover:bg-[#161A36]">
+        <div className="relative">
+          <Link to={targetHref} aria-label={`Open ${tool.name}`}>
+            <CircularOrb
+              gradient={tool.orbGradient}
+              shadow={tool.orbShadow}
+              iconName={tool.iconName}
+              size="lg"
+            />
           </Link>
-
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-[#2563EB] dark:text-blue-400">
-              {tool.categoryLabel}
-            </span>
-            <button
-              type="button"
-              onClick={() => toggleBookmark(tool.slug)}
-              aria-label={saved ? `Remove ${tool.name} from bookmarks` : `Bookmark ${tool.name}`}
-              title={saved ? 'Saved to bookmarks' : 'Save bookmark'}
-              className="rounded-lg p-1.5 text-[#64708A] transition-colors hover:bg-[#F5F7FF] hover:text-[#312E81] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-indigo-300"
-            >
-              <Bookmark
-                className={`h-4 w-4 ${saved ? 'fill-[#F5B82E] text-[#F5B82E]' : ''}`}
-              />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleBookmark(tool.slug);
+            }}
+            aria-label={saved ? `Remove ${tool.name} from saved` : `Save ${tool.name}`}
+            className={`absolute -right-1 -top-1 z-20 flex h-8 w-8 items-center justify-center rounded-full border shadow-sm transition-colors ${
+              saved
+                ? 'border-[#F97316] bg-[#FFF7ED] text-[#F97316]'
+                : 'border-[#E4E8F5] bg-white/95 text-[#64748B] hover:text-[#6D28D9] dark:border-slate-700 dark:bg-[#1A1F40] dark:text-slate-300'
+            }`}
+          >
+            <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-[#F97316]' : ''}`} />
+          </button>
         </div>
 
-        {/* Title & Description */}
-        <Link to={`/tools/${tool.slug}`} className="mt-4 block">
-          <h3 className="font-display text-lg font-bold leading-snug text-[#18213B] transition-colors group-hover:text-[#312E81] dark:text-white dark:group-hover:text-indigo-300">
+        <Link to={targetHref} className="mt-3.5 flex flex-1 flex-col items-center">
+          <h3 className="font-display text-sm font-extrabold leading-snug text-[#172554] group-hover:text-[#6D28D9] sm:text-[15px] dark:text-white dark:group-hover:text-purple-300">
             {tool.name}
           </h3>
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#64708A] dark:text-slate-400">
+          <p className="mt-1 line-clamp-2 max-w-[210px] text-xs leading-relaxed text-[#5B6B8C] dark:text-slate-400">
             {tool.description}
           </p>
+          <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#6D28D9] transition-colors group-hover:text-[#F97316] dark:text-purple-300">
+            <span>Open Tool</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
         </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rmb-card group flex flex-col p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#6D28D9]/35 hover:shadow-[0_14px_30px_-12px_rgba(109,40,217,0.2)]">
+      <div className="flex items-start justify-between gap-3">
+        <CircularOrb
+          gradient={tool.orbGradient}
+          shadow={tool.orbShadow}
+          iconName={tool.iconName}
+          size="md"
+        />
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-semibold text-[#6D28D9] dark:text-purple-300">
+            {tool.categoryLabel}
+          </span>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              toggleBookmark(tool.slug);
+            }}
+            aria-label={saved ? `Remove ${tool.name} from saved` : `Save ${tool.name}`}
+            className={`flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+              saved
+                ? 'border-[#F97316] bg-[#FFF7ED] text-[#F97316]'
+                : 'border-[#E4E8F5] text-[#5B6B8C] hover:border-[#6D28D9] hover:text-[#6D28D9] dark:border-slate-700 dark:text-slate-400'
+            }`}
+          >
+            <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-[#F97316]' : ''}`} />
+          </button>
+        </div>
       </div>
 
-      {/* Footer Divider & Open Tool CTA */}
-      <div className="mt-5 flex items-center justify-between border-t border-[#DFE5F2] pt-3.5 dark:border-slate-800">
-        <Link
-          to={`/tools/${tool.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#312E81] transition-colors hover:text-[#2563EB] dark:text-indigo-300 dark:hover:text-blue-400"
-        >
-          <span>Open Tool</span>
-          <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-        </Link>
-        <span className="text-[11px] font-semibold tracking-wider text-[#64708A] uppercase dark:text-slate-500">
-          100% FREE
-        </span>
-      </div>
+      <Link to={targetHref} className="mt-4 flex flex-1 flex-col">
+        <h3 className="font-display text-base font-extrabold text-[#172554] transition-colors group-hover:text-[#6D28D9] dark:text-white dark:group-hover:text-purple-300">
+          {tool.name}
+        </h3>
+        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#5B6B8C] dark:text-slate-400">
+          {tool.description}
+        </p>
+
+        <div className="mt-4 flex items-center justify-between border-t border-[#E4E8F5] pt-3.5 dark:border-slate-800">
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#6D28D9] transition-colors group-hover:text-[#F97316] dark:text-purple-300">
+            <span>Open Tool</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+          </span>
+          <span className="text-[11px] font-semibold tracking-wider text-[#5B6B8C] dark:text-slate-500">
+            FREE
+          </span>
+        </div>
+      </Link>
     </div>
   );
 };

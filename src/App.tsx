@@ -3,12 +3,15 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
+import { BottomNav } from './components/layout/BottomNav';
 import { SearchModal } from './components/layout/SearchModal';
 import { HomePage } from './pages/HomePage';
 import { ToolsDirectoryPage } from './pages/ToolsDirectoryPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { ArticlesDirectoryPage } from './pages/ArticlesDirectoryPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { CategoriesPage } from './pages/CategoriesPage';
+import { CategoryDetailPage } from './pages/CategoryDetailPage';
+import { CountriesPage } from './pages/CountriesPage';
+import { CountryDetailPage } from './pages/CountryDetailPage';
 import {
   AboutPage,
   ContactPage,
@@ -31,17 +34,19 @@ export default function App() {
     <AppProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-[#F5F7FF] text-[#18213B] dark:bg-[#0B1020] dark:text-slate-100">
+        <div className="flex min-h-screen flex-col bg-[#F8FAFF] text-[#172554] dark:bg-[#0D1024] dark:text-slate-100">
           <Header />
           <SearchModal />
-          <main className="flex-1">
+          <main className="flex-1 min-w-0">
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/tools" element={<ToolsDirectoryPage initialTab="tools" />} />
-              <Route path="/categories" element={<ToolsDirectoryPage initialTab="categories" />} />
+              <Route path="/tools" element={<ToolsDirectoryPage initialMode="all" />} />
               <Route path="/tools/:slug" element={<ToolDetailPage />} />
-              <Route path="/articles" element={<ArticlesDirectoryPage />} />
-              <Route path="/articles/:slug" element={<ArticleDetailPage />} />
+              <Route path="/saved" element={<ToolsDirectoryPage initialMode="saved" />} />
+              <Route path="/categories" element={<CategoriesPage />} />
+              <Route path="/categories/:slug" element={<CategoryDetailPage />} />
+              <Route path="/countries" element={<CountriesPage />} />
+              <Route path="/country/:slug" element={<CountryDetailPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
@@ -51,6 +56,7 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
+          <BottomNav />
         </div>
       </BrowserRouter>
     </AppProvider>

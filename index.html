@@ -5,25 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="monetag" content="482f325eb95f734d9709b6057995283c">
     <meta name="bf86e104431c31fc6f50576e67c4350274e677bb" content="bf86e104431c31fc6f50576e67c4350274e677bb" />
-    <title>RajMathBox – Mathematics Calculators &amp; Learning Tools</title>
+    <title>RajMathBox – All-in-One Free Online Math Tools &amp; Calculators</title>
     <meta
       name="description"
-      content="Free online mathematics calculators and tools for percentages, fractions, algebra, equations, geometry, number systems, ratios, averages, interest and mathematical calculations."
+      content="Solve, calculate and explore mathematics with free online calculators and tools for percentages, fractions, algebra, equations, geometry, statistics, finance and more."
     />
     <link rel="canonical" href="https://rajmathbox.online/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RajMathBox" />
-    <meta property="og:title" content="RajMathBox – Mathematics Calculators &amp; Learning Tools" />
+    <meta property="og:title" content="RajMathBox – All-in-One Free Online Math Tools &amp; Calculators" />
     <meta
       property="og:description"
-      content="Solve mathematical problems, calculate percentages, simplify fractions, solve equations and explore geometry with free online mathematics tools."
+      content="Solve, calculate and explore mathematics problems with free online calculators and tools by RajMathBox."
     />
     <meta property="og:url" content="https://rajmathbox.online/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RajMathBox – Mathematics Calculators &amp; Learning Tools" />
+    <meta name="twitter:title" content="RajMathBox – All-in-One Free Online Math Tools &amp; Calculators" />
     <meta
       name="twitter:description"
-      content="Calculate. Understand. Master Mathematics. Free client-side math calculators and guides by RajMathBox."
+      content="Calculate. Understand. Master Mathematics. Free online math calculators and tools across 15 categories and 10 countries."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,8 +35,10 @@
       (function () {
         try {
           var saved = localStorage.getItem('rajmathbox_theme');
-          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          if (saved === 'dark') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {}
       })();
@@ -59,7 +61,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#F5F7FF] text-[#18213B] dark:bg-[#0B1020] dark:text-slate-100 antialiased selection:bg-[#2563EB]/20 selection:text-[#312E81] dark:selection:text-indigo-200">
+  <body class="bg-[#F8FAFF] text-[#172554] dark:bg-[#0D1024] dark:text-slate-100 antialiased selection:bg-[#6D28D9]/20 selection:text-[#6D28D9] dark:selection:text-purple-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>

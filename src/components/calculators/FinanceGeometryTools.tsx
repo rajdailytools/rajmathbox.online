@@ -194,14 +194,16 @@ export const RatioProportionWidget: React.FC = () => {
 };
 
 // 14. PROFIT AND LOSS CALCULATOR
-export const ProfitLossWidget: React.FC = () => {
+const ALLOWED_CURRENCIES = ['$', '₹', '€', '£', '¥', 'AED '];
+export const ProfitLossWidget: React.FC<{ defaultCurrency?: string }> = ({ defaultCurrency = '$' }) => {
+  const initialCurrency = ALLOWED_CURRENCIES.includes(defaultCurrency) ? defaultCurrency : '$';
   const [mode, setMode] = useState<'cp-sp' | 'find-sp' | 'find-cp'>('cp-sp');
-  const [currency, setCurrency] = useState('$');
+  const [currency, setCurrency] = useState(initialCurrency);
   const [direction, setDirection] = useState<'profit' | 'loss'>('profit');
   const [val1, setVal1] = useState('800');
   const [val2, setVal2] = useState('960');
   const [result, setResult] = useState<StandardCalcOutput | null>(() =>
-    calculateProfitAndLoss('cp-sp', '800', '960', 'profit', '$')
+    calculateProfitAndLoss('cp-sp', '800', '960', 'profit', initialCurrency)
   );
   const [error, setError] = useState<string | null>(null);
 
@@ -257,10 +259,12 @@ export const ProfitLossWidget: React.FC = () => {
           aria-label="Currency Unit"
           className="rmb-input px-3 py-2 text-xs font-semibold"
         >
-          <option value="$">USD ($)</option>
+          <option value="$">USD / Dollar ($)</option>
           <option value="₹">INR (₹)</option>
           <option value="€">EUR (€)</option>
           <option value="£">GBP (£)</option>
+          <option value="¥">JPY (¥)</option>
+          <option value="AED ">AED</option>
         </select>
       </div>
 
@@ -353,16 +357,17 @@ export const ProfitLossWidget: React.FC = () => {
 };
 
 // 15. SIMPLE AND COMPOUND INTEREST CALCULATOR
-export const InterestWidget: React.FC = () => {
+export const InterestWidget: React.FC<{ defaultCurrency?: string }> = ({ defaultCurrency = '$' }) => {
+  const initialCurrency = ALLOWED_CURRENCIES.includes(defaultCurrency) ? defaultCurrency : '$';
   const [type, setType] = useState<'simple' | 'compound'>('compound');
-  const [currency, setCurrency] = useState('$');
+  const [currency, setCurrency] = useState(initialCurrency);
   const [principal, setPrincipal] = useState('10000');
   const [rate, setRate] = useState('8');
   const [time, setTime] = useState('3');
   const [timeUnit, setTimeUnit] = useState<'years' | 'months' | 'days'>('years');
   const [freq, setFreq] = useState(4);
   const [result, setResult] = useState<StandardCalcOutput | null>(() =>
-    calculateInterest('compound', '10000', '8', '3', 'years', 4, '$')
+    calculateInterest('compound', '10000', '8', '3', 'years', 4, initialCurrency)
   );
   const [error, setError] = useState<string | null>(null);
 
@@ -416,10 +421,12 @@ export const InterestWidget: React.FC = () => {
           aria-label="Currency Unit"
           className="rmb-input px-3 py-2 text-xs font-semibold"
         >
-          <option value="$">USD ($)</option>
+          <option value="$">USD / Dollar ($)</option>
           <option value="₹">INR (₹)</option>
           <option value="€">EUR (€)</option>
           <option value="£">GBP (£)</option>
+          <option value="¥">JPY (¥)</option>
+          <option value="AED ">AED</option>
         </select>
       </div>
 
@@ -539,12 +546,14 @@ const SHAPE_2D_CONFIG: Record<Shape2D, { label: string; fields: string[]; defaul
   trapezoid: { label: 'Trapezoid', fields: ['Base a', 'Base b', 'Height (h)', 'Side c', 'Side d'], defaults: ['8', '14', '5', '6', '6'] },
 };
 
-export const AreaPerimeterWidget: React.FC = () => {
+const ALLOWED_LENGTH_UNITS = ['cm', 'm', 'km', 'in', 'ft'];
+export const AreaPerimeterWidget: React.FC<{ defaultUnit?: string }> = ({ defaultUnit = 'cm' }) => {
+  const initialUnit = ALLOWED_LENGTH_UNITS.includes(defaultUnit) ? defaultUnit : 'cm';
   const [shape, setShape] = useState<Shape2D>('rectangle');
-  const [unit, setUnit] = useState('cm');
+  const [unit, setUnit] = useState(initialUnit);
   const [vals, setVals] = useState<string[]>(SHAPE_2D_CONFIG.rectangle.defaults);
   const [result, setResult] = useState<StandardCalcOutput | null>(() =>
-    calculateAreaAndPerimeter('rectangle', [12, 8], 'cm')
+    calculateAreaAndPerimeter('rectangle', [12, 8], initialUnit)
   );
   const [error, setError] = useState<string | null>(null);
 
@@ -673,12 +682,13 @@ const SHAPE_3D_CONFIG: Record<Shape3D, { label: string; fields: string[]; defaul
   hemisphere: { label: 'Hemisphere', fields: ['Radius (r)'], defaults: ['6'] },
 };
 
-export const VolumeWidget: React.FC = () => {
+export const VolumeWidget: React.FC<{ defaultUnit?: string }> = ({ defaultUnit = 'cm' }) => {
+  const initialUnit = ['cm', 'm', 'in', 'ft'].includes(defaultUnit) ? defaultUnit : 'cm';
   const [shape, setShape] = useState<Shape3D>('cylinder');
-  const [unit, setUnit] = useState('cm');
+  const [unit, setUnit] = useState(initialUnit);
   const [vals, setVals] = useState<string[]>(SHAPE_3D_CONFIG.cylinder.defaults);
   const [result, setResult] = useState<StandardCalcOutput | null>(() =>
-    calculateVolume3D('cylinder', [4, 10], 'cm')
+    calculateVolume3D('cylinder', [4, 10], initialUnit)
   );
   const [error, setError] = useState<string | null>(null);
 
@@ -805,12 +815,13 @@ const GEOMETRY_MODES: Record<GeometryMode, { label: string; fields: string[]; de
   'triangle-angles': { label: 'Triangle Missing Angle', fields: ['Angle A (°)', 'Angle B (°)'], defaults: ['55', '65'] },
 };
 
-export const GeometryWidget: React.FC = () => {
+export const GeometryWidget: React.FC<{ defaultUnit?: string }> = ({ defaultUnit = 'cm' }) => {
+  const initialUnit = ['cm', 'm', 'units'].includes(defaultUnit) ? defaultUnit : 'cm';
   const [mode, setMode] = useState<GeometryMode>('pythagoras');
-  const [unit, setUnit] = useState('cm');
+  const [unit, setUnit] = useState(initialUnit);
   const [vals, setVals] = useState<string[]>(GEOMETRY_MODES.pythagoras.defaults);
   const [result, setResult] = useState<StandardCalcOutput | null>(() =>
-    calculateGeometry('pythagoras', [3, 4], 'cm')
+    calculateGeometry('pythagoras', [3, 4], initialUnit)
   );
   const [error, setError] = useState<string | null>(null);
 
