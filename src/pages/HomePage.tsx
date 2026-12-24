@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
+  BookOpen,
   Calculator,
   CheckCircle2,
   Compass,
-  Globe2,
   GraduationCap,
   Scale,
   ShieldCheck,
@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { MATH_TOOLS } from '../data/toolsCatalog';
 import { MATH_CATEGORIES } from '../data/categoriesCatalog';
-import { COUNTRIES_CATALOG } from '../data/countriesCatalog';
+import { MATH_ARTICLES, getGuideGroup } from '../data/articlesCatalog';
 import { SeoHead } from '../components/common/SeoHead';
 import {
   AbacusBannerIllustration,
@@ -27,9 +27,9 @@ import {
 import { AdvancedSearchBar } from '../components/common/AdvancedSearchBar';
 import { CircularCarousel } from '../components/common/CircularCarousel';
 import { CircularOrb } from '../components/common/CircularOrb';
-import { CountryFlag } from '../components/common/CountryFlag';
 import { ToolCard } from '../components/common/ToolCard';
 import { FaqAccordion } from '../components/common/FaqAccordion';
+import { ExploreNetworkSection } from '../components/common/ExploreNetworkSection';
 import { AdsterraNativeBanner, ResponsiveBannerSlot } from '../components/ads/AdsterraAds';
 
 const QUICK_SHORTCUTS = [
@@ -81,7 +81,7 @@ const HOME_FAQS = [
   {
     question: 'Are all calculators on RajMathBox completely free to use?',
     answer:
-      'Yes. All 18 mathematics calculators across all 15 categories and 10 country views are 100% free with no account signup or paywall required.',
+      'Yes. All 18 mathematics calculators across 15 categories and all 48 educational mathematics guides are 100% free with no account signup or paywall required.',
   },
   {
     question: 'How accurate are the mathematical results?',
@@ -94,9 +94,9 @@ const HOME_FAQS = [
       'No. Calculations are computed locally in your browser. Only your light/dark theme preference and saved bookmarked tools are stored locally in your device storage.',
   },
   {
-    question: 'How do the country pages work?',
+    question: 'Can I switch currencies and measurement units inside calculators?',
     answer:
-      'Universal mathematical formulas are identical everywhere. Selecting any of our 10 countries pre-configures convenient defaults such as currency symbol (INR, USD, GBP, EUR, AED, JPY, etc.) and metric or imperial measurement units.',
+      'Yes. Universal mathematical formulas are identical everywhere. Relevant calculators include built-in selectors for currency symbols (INR, USD, GBP, EUR, AED, JPY, and more) and metric or imperial measurement units.',
   },
   {
     question: 'Can I use RajMathBox on my phone or tablet?',
@@ -109,22 +109,23 @@ export const HomePage: React.FC = () => {
   const featuredTools = MATH_TOOLS.filter((t) => t.featured);
   const popularTools = MATH_TOOLS.filter((t) => t.popular);
   const recentTools = MATH_TOOLS.filter((t) => t.recentlyAdded);
+  const featuredGuides = MATH_ARTICLES.slice(0, 6);
 
   return (
     <div className="min-w-0">
       <SeoHead
         title="RajMathBox – All-in-One Free Online Math Tools & Calculators"
-        description="Solve, calculate and explore mathematics problems with free online calculators and tools across 15 categories and 10 countries."
+        description="Solve, calculate and explore mathematics problems with free online calculators, tools, and 48 learning guides across 15 categories."
         path="/"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
           name: 'RajMathBox',
-          url: 'https://rajmathbox.online/',
+          url: 'https://www.rajmathbox.online/',
           applicationCategory: 'EducationalApplication',
           operatingSystem: 'All',
           description:
-            'Free online mathematics calculators and tools across 15 categories and 10 countries.',
+            'Free online mathematics calculators, tools, and 48 learning guides across 15 categories.',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         }}
       />
@@ -255,32 +256,43 @@ export const HomePage: React.FC = () => {
         {/* Safe Ad Slot outside interactive calculator widgets */}
         <ResponsiveBannerSlot desktopPlacement="468x60_1" mobilePlacement="320x50_1" />
 
-        {/* 5. EXPLORE MATH TOOLS BY COUNTRY (10 Countries) */}
+        {/* 5. MATHEMATICS GUIDES & FORMULAS */}
         <section>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="flex items-center gap-2 font-display text-xl font-extrabold text-[#172554] sm:text-2xl dark:text-white">
-              <Globe2 className="h-6 w-6 text-[#2563EB]" />
-              <span>Explore Math Tools by Country</span>
+              <BookOpen className="h-6 w-6 text-[#2563EB]" />
+              <span>Mathematics Guides &amp; Formulas</span>
             </h2>
             <Link
-              to="/countries"
+              to="/guides"
               className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E4E8F5] bg-white px-3.5 py-1.5 text-xs font-bold text-[#6D28D9] shadow-sm transition-colors hover:border-[#6D28D9]/40 hover:bg-[#F5F0FF] sm:text-sm dark:border-[#2A3261] dark:bg-[#161A36] dark:text-purple-300"
             >
-              <span>View All</span>
+              <span>All {MATH_ARTICLES.length} Guides</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-10">
-            {COUNTRIES_CATALOG.map((country) => (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredGuides.map((guide) => (
               <Link
-                key={country.slug}
-                to={`/country/${country.slug}/`}
-                className="rmb-card group flex flex-col items-center justify-center gap-2 rounded-2xl px-2 py-3.5 text-center transition-all duration-150 hover:-translate-y-0.5 hover:border-[#6D28D9]/40 hover:shadow-[0_10px_22px_-10px_rgba(109,40,217,0.28)]"
+                key={guide.slug}
+                to={`/guides/${guide.slug}`}
+                className="rmb-card group flex flex-col justify-between p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#6D28D9]/40 hover:shadow-[0_10px_22px_-10px_rgba(109,40,217,0.28)]"
               >
-                <CountryFlag slug={country.slug} className="h-7 w-11 transition-transform group-hover:scale-105" />
-                <span className="font-display text-xs font-extrabold text-[#172554] group-hover:text-[#6D28D9] dark:text-slate-100 dark:group-hover:text-purple-300">
-                  {country.shortName}
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-purple-300">
+                    {getGuideGroup(guide)}
+                  </span>
+                  <h3 className="mt-1.5 font-display text-base font-extrabold leading-snug text-[#172554] group-hover:text-[#6D28D9] dark:text-white dark:group-hover:text-purple-300">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5B6B8C] sm:text-sm dark:text-slate-400">
+                    {guide.excerpt}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] group-hover:text-[#F97316] dark:text-blue-300">
+                  <span>Read Guide</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
             ))}
@@ -340,7 +352,7 @@ export const HomePage: React.FC = () => {
             { icon: ShieldCheck, label: 'Accurate Calculations', sub: 'Step-by-step formulas', color: 'text-[#10B981]' },
             { icon: GraduationCap, label: 'Easy to Use', sub: 'Students & professionals', color: 'text-[#2563EB]' },
             { icon: Smartphone, label: 'Mobile Friendly', sub: 'Fast on any screen', color: 'text-[#6D28D9]' },
-            { icon: Globe2, label: 'Global Access', sub: '10 countries supported', color: 'text-[#EC4899]' },
+            { icon: BookOpen, label: `${MATH_ARTICLES.length} Math Guides`, sub: 'Formulas & examples', color: 'text-[#EC4899]' },
           ].map((feat) => {
             const Icon = feat.icon;
             return (
@@ -459,6 +471,9 @@ export const HomePage: React.FC = () => {
           </h2>
           <FaqAccordion items={HOME_FAQS} />
         </section>
+
+        {/* 13. EXPLORE THE RAJTOOLBOX NETWORK */}
+        <ExploreNetworkSection className="mt-2" />
       </div>
     </div>
   );

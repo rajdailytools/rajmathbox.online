@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Search, SlidersHorizontal, X } from 'lucide-react';
 import { MATH_TOOLS } from '../../data/toolsCatalog';
 import { MATH_CATEGORIES } from '../../data/categoriesCatalog';
-import { COUNTRIES_CATALOG } from '../../data/countriesCatalog';
+import { MATH_ARTICLES } from '../../data/articlesCatalog';
 import { CategorySlug } from '../../types/math';
 import { ToolIcon } from './ToolIcon';
 
@@ -30,7 +30,7 @@ const SUGGESTED_SEARCHES = [
   'Compound Interest',
   'Area & Perimeter',
   'HCF / LCM',
-  'India INR',
+  'Logarithms',
 ];
 
 export const AdvancedSearchBar: React.FC<AdvancedSearchBarProps> = ({
@@ -41,7 +41,7 @@ export const AdvancedSearchBar: React.FC<AdvancedSearchBarProps> = ({
   sortBy: externalSort,
   onSortChange,
   mode = 'inline-results',
-  placeholder = 'Search math tools, calculators or categories...',
+  placeholder = 'Search math tools, calculators, categories or guides...',
   resultCount,
   className = '',
 }) => {
@@ -112,11 +112,11 @@ export const AdvancedSearchBar: React.FC<AdvancedSearchBarProps> = ({
     ).slice(0, 4);
   }, [q]);
 
-  const matchingCountries = useMemo(() => {
+  const matchingGuides = useMemo(() => {
     if (!q) return [];
-    return COUNTRIES_CATALOG.filter((c) =>
-      `${c.name} ${c.shortName} ${c.currencyCode} ${c.measurementSystem} ${c.keywords.join(' ')}`.toLowerCase().includes(q)
-    ).slice(0, 3);
+    return MATH_ARTICLES.filter((a) =>
+      `${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(q)
+    ).slice(0, 4);
   }, [q]);
 
   const hasActiveFilter = selectedCategory !== 'all' || sortBy !== 'popular' || q.length > 0;
@@ -181,7 +181,7 @@ export const AdvancedSearchBar: React.FC<AdvancedSearchBarProps> = ({
         </button>
       </form>
 
-      {/* Active filter summary line (controlled mode or inline) */}
+      {/* Active filter summary line */}
       {(resultCount !== undefined || (mode === 'inline-results' && (selectedCategory !== 'all' || sortBy !== 'popular'))) && (
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-2 text-xs text-[#5B6B8C] dark:text-slate-400">
           <span>
@@ -289,13 +289,13 @@ export const AdvancedSearchBar: React.FC<AdvancedSearchBarProps> = ({
                 ))}
               </div>
             </div>
-          ) : matchingTools.length === 0 && matchingCategories.length === 0 && matchingCountries.length === 0 ? (
+          ) : matchingTools.length === 0 && matchingCategories.length === 0 && matchingGuides.length === 0 ? (
             <div className="py-6 text-center">
               <p className="font-display text-sm font-bold text-[#172554] dark:text-white">
                 No results found for “{query}”
               </p>
               <p className="mt-1 text-xs text-[#5B6B8C] dark:text-slate-400">
-                Try keywords like Percentage, Fraction, Algebra, Quadratic, Geometry, or India.
+                Try keywords like Percentage, Fraction, Algebra, Quadratic, Geometry, or Logarithms.
               </p>
               <button
                 type="button"
@@ -373,20 +373,21 @@ export const AdvancedSearchBar: React.FC<AdvancedSearchBarProps> = ({
                 </div>
               )}
 
-              {matchingCountries.length > 0 && (
+              {matchingGuides.length > 0 && (
                 <div>
-                  <p className="mb-1.5 px-1 text-xs font-semibold text-[#EA580C] dark:text-orange-300">
-                    Countries ({matchingCountries.length})
+                  <p className="mb-1.5 flex items-center gap-1.5 px-1 text-xs font-semibold text-[#059669] dark:text-emerald-300">
+                    <BookOpen className="h-3.5 w-3.5" />
+                    <span>Math Guides ({matchingGuides.length})</span>
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {matchingCountries.map((country) => (
+                    {matchingGuides.map((guide) => (
                       <Link
-                        key={country.slug}
-                        to={`/country/${country.slug}/`}
+                        key={guide.slug}
+                        to={`/guides/${guide.slug}`}
                         onClick={() => setFocused(false)}
-                        className="rounded-full border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5] dark:border-orange-800/60 dark:bg-orange-950/40 dark:text-orange-200"
+                        className="rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-semibold text-[#047857] hover:bg-[#D1FAE5] dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200"
                       >
-                        {country.name} ({country.currencyCode})
+                        {guide.title}
                       </Link>
                     ))}
                   </div>

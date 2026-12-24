@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Globe2, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import { MATH_TOOLS } from '../../data/toolsCatalog';
 import { MATH_CATEGORIES } from '../../data/categoriesCatalog';
-import { COUNTRIES_CATALOG } from '../../data/countriesCatalog';
+import { MATH_ARTICLES } from '../../data/articlesCatalog';
 import { ToolIcon } from '../common/ToolIcon';
-import { CountryFlag } from '../common/CountryFlag';
 
 export const SearchModal: React.FC = () => {
   const { searchOpen, setSearchOpen } = useAppContext();
@@ -50,11 +49,11 @@ export const SearchModal: React.FC = () => {
     );
   }, [q]);
 
-  const matchedCountries = useMemo(() => {
+  const matchedGuides = useMemo(() => {
     if (!q) return [];
-    return COUNTRIES_CATALOG.filter((c) =>
-      `${c.name} ${c.shortName} ${c.currencyCode} ${c.measurementSystem} ${c.keywords.join(' ')}`.toLowerCase().includes(q)
-    );
+    return MATH_ARTICLES.filter((a) =>
+      `${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(q)
+    ).slice(0, 5);
   }, [q]);
 
   if (!searchOpen) return null;
@@ -78,7 +77,7 @@ export const SearchModal: React.FC = () => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search math tools, calculators, categories or countries..."
+            placeholder="Search math tools, calculators, categories or guides..."
             className="w-full bg-transparent text-sm text-[#172554] outline-none placeholder:text-[#7C8AA8] sm:text-base dark:text-white"
           />
           {query && (
@@ -102,9 +101,9 @@ export const SearchModal: React.FC = () => {
         </div>
 
         <div className="max-h-[65vh] overflow-y-auto p-4 sm:p-5">
-          {matchedTools.length === 0 && matchedCategories.length === 0 && matchedCountries.length === 0 ? (
+          {matchedTools.length === 0 && matchedCategories.length === 0 && matchedGuides.length === 0 ? (
             <p className="py-10 text-center text-sm text-[#5B6B8C] dark:text-slate-400">
-              No math tools, categories, or countries matched “{query}”.
+              No math tools, categories, or guides matched “{query}”.
             </p>
           ) : (
             <div className="space-y-6">
@@ -164,22 +163,24 @@ export const SearchModal: React.FC = () => {
                 </div>
               )}
 
-              {matchedCountries.length > 0 && (
+              {matchedGuides.length > 0 && (
                 <div>
-                  <p className="mb-2.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#EA580C] dark:text-orange-300">
-                    <Globe2 className="h-3.5 w-3.5" />
-                    <span>Countries ({matchedCountries.length})</span>
+                  <p className="mb-2.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#059669] dark:text-emerald-300">
+                    <BookOpen className="h-3.5 w-3.5" />
+                    <span>Math Guides ({matchedGuides.length})</span>
                   </p>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {matchedCountries.map((country) => (
+                  <div className="space-y-1.5">
+                    {matchedGuides.map((guide) => (
                       <Link
-                        key={country.slug}
-                        to={`/country/${country.slug}/`}
+                        key={guide.slug}
+                        to={`/guides/${guide.slug}`}
                         onClick={() => setSearchOpen(false)}
-                        className="flex items-center gap-2 rounded-xl border border-[#E4E8F5] bg-[#FFF7ED]/70 px-3 py-2 text-xs font-bold text-[#172554] hover:border-[#F97316] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#E4E8F5] bg-[#ECFDF5]/50 px-3 py-2 text-xs font-bold text-[#172554] hover:border-[#10B981] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       >
-                        <CountryFlag slug={country.slug} className="h-4 w-6" />
-                        <span>{country.shortName}</span>
+                        <span className="truncate">{guide.title}</span>
+                        <span className="shrink-0 text-[#059669] dark:text-emerald-300">
+                          {guide.category}
+                        </span>
                       </Link>
                     ))}
                   </div>

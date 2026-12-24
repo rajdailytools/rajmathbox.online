@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, BookOpen, Bookmark, Calculator } from 'lucide-react';
 import { MATH_TOOLS, getToolBySlug } from '../data/toolsCatalog';
 import { MATH_CATEGORIES } from '../data/categoriesCatalog';
+import { MATH_ARTICLES, getGuideGroup } from '../data/articlesCatalog';
 import { useAppContext } from '../context/AppContext';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
@@ -29,6 +30,7 @@ export const ToolDetailPage: React.FC = () => {
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   const primaryCategory = MATH_CATEGORIES.find((c) => c.slug === tool.categorySlugs[0]);
+  const relatedGuides = MATH_ARTICLES.filter((g) => g.relatedToolSlugs.includes(tool.slug)).slice(0, 3);
   const defaultCurrency = searchParams.get('currency') || undefined;
   const defaultUnit = searchParams.get('unit') || undefined;
 
@@ -42,7 +44,7 @@ export const ToolDetailPage: React.FC = () => {
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
           name: tool.name,
-          url: `https://rajmathbox.online/tools/${tool.slug}`,
+          url: `https://www.rajmathbox.online/tools/${tool.slug}`,
           applicationCategory: 'EducationalApplication',
           operatingSystem: 'All',
           description: tool.seoDescription,
@@ -180,6 +182,46 @@ export const ToolDetailPage: React.FC = () => {
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 {relatedTools.map((rt) => (
                   <ToolCard key={rt.slug} tool={rt} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Related Guides */}
+          {relatedGuides.length > 0 && (
+            <section className="mt-12">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <h2 className="font-display text-xl font-extrabold text-[#172554] sm:text-2xl dark:text-white">
+                  Related Math Guides
+                </h2>
+                <Link
+                  to="/guides"
+                  className="inline-flex items-center gap-1 text-sm font-bold text-[#6D28D9] hover:text-[#F97316] dark:text-purple-300"
+                >
+                  <span>All {MATH_ARTICLES.length} Guides</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    to={`/guides/${guide.slug}`}
+                    className="rmb-card group flex flex-col justify-between p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#6D28D9]/40"
+                  >
+                    <div>
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-purple-300">
+                        {getGuideGroup(guide)}
+                      </span>
+                      <h3 className="mt-1.5 font-display text-base font-extrabold leading-snug text-[#172554] group-hover:text-[#6D28D9] dark:text-white dark:group-hover:text-purple-300">
+                        {guide.title}
+                      </h3>
+                    </div>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] group-hover:text-[#F97316] dark:text-blue-300">
+                      <span>Read Guide</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </Link>
                 ))}
               </div>
             </section>

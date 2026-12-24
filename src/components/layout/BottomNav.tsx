@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bookmark, Globe2, Home, LayoutGrid, Wrench } from 'lucide-react';
+import { Bookmark, BookOpen, Home, LayoutGrid, Wrench } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/', icon: Home },
   { label: 'Tools', to: '/tools', icon: Wrench },
   { label: 'Categories', to: '/categories', icon: LayoutGrid },
-  { label: 'Countries', to: '/countries', icon: Globe2 },
+  { label: 'Guides', to: '/guides', icon: BookOpen },
   { label: 'Saved', to: '/saved', icon: Bookmark },
 ];
 
@@ -17,7 +17,7 @@ export const BottomNav: React.FC = () => {
 
   const isActive = (to: string) => {
     if (to === '/') return pathname === '/';
-    if (to === '/countries') return pathname.startsWith('/countries') || pathname.startsWith('/country/');
+    if (to === '/guides') return pathname.startsWith('/guides') || pathname.startsWith('/articles');
     return pathname.startsWith(to);
   };
 

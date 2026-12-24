@@ -1,36 +1,35 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  BarChart3,
   Bookmark,
+  BookOpen,
   Calculator,
-  Compass,
-  Globe2,
   Heart,
   Home,
+  Info,
   LayoutGrid,
+  Mail,
   Menu,
   Moon,
-  Scale,
   Search,
-  Sigma,
   Sun,
+  User,
+  Wrench,
   X,
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import { RajMathBoxLogo } from '../common/ToolIcon';
 import { MATH_TOOLS } from '../../data/toolsCatalog';
 import { MATH_CATEGORIES } from '../../data/categoriesCatalog';
-import { COUNTRIES_CATALOG } from '../../data/countriesCatalog';
+import { MATH_ARTICLES } from '../../data/articlesCatalog';
 
-const SHORTCUT_NAV = [
-  { label: 'Math Tools', to: '/tools', icon: LayoutGrid, color: 'text-[#6D28D9] dark:text-purple-300', bg: 'bg-[#F5F0FF] dark:bg-purple-950/60' },
-  { label: 'Calculators', to: '/categories/basic-math-calculators', icon: Calculator, color: 'text-[#2563EB] dark:text-blue-300', bg: 'bg-[#EFF6FF] dark:bg-blue-950/60' },
-  { label: 'Algebra', to: '/categories/algebra-tools', icon: Sigma, color: 'text-[#7C3AED] dark:text-violet-300', bg: 'bg-[#F5F3FF] dark:bg-violet-950/60' },
-  { label: 'Geometry', to: '/categories/geometry-tools', icon: Compass, color: 'text-[#059669] dark:text-emerald-300', bg: 'bg-[#ECFDF5] dark:bg-emerald-950/60' },
-  { label: 'Statistics', to: '/categories/statistics-tools', icon: BarChart3, color: 'text-[#EC4899] dark:text-pink-300', bg: 'bg-[#FDF2F8] dark:bg-pink-950/60' },
-  { label: 'Unit Converter', to: '/categories/unit-converters', icon: Scale, color: 'text-[#F97316] dark:text-orange-300', bg: 'bg-[#FFF7ED] dark:bg-orange-950/60' },
-  { label: 'More Tools', to: '/categories', icon: Globe2, color: 'text-[#0891B2] dark:text-cyan-300', bg: 'bg-[#ECFEFF] dark:bg-cyan-950/60' },
+const PRIMARY_NAV = [
+  { label: 'Home', to: '/', icon: Home, color: 'text-[#6D28D9] dark:text-purple-300', bg: 'bg-[#F5F0FF] dark:bg-purple-950/60' },
+  { label: 'Tools', to: '/tools', icon: Wrench, color: 'text-[#2563EB] dark:text-blue-300', bg: 'bg-[#EFF6FF] dark:bg-blue-950/60' },
+  { label: 'Categories', to: '/categories', icon: LayoutGrid, color: 'text-[#7C3AED] dark:text-violet-300', bg: 'bg-[#F5F3FF] dark:bg-violet-950/60' },
+  { label: 'Guides', to: '/guides', icon: BookOpen, color: 'text-[#059669] dark:text-emerald-300', bg: 'bg-[#ECFDF5] dark:bg-emerald-950/60' },
+  { label: 'About', to: '/about', icon: Info, color: 'text-[#F97316] dark:text-orange-300', bg: 'bg-[#FFF7ED] dark:bg-orange-950/60' },
+  { label: 'Saved Tools', to: '/saved', icon: Bookmark, color: 'text-[#EC4899] dark:text-pink-300', bg: 'bg-[#FDF2F8] dark:bg-pink-950/60' },
 ];
 
 export const Header: React.FC = () => {
@@ -50,6 +49,12 @@ export const Header: React.FC = () => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [drawerOpen]);
+
+  const isActive = (to: string) => {
+    if (to === '/') return location.pathname === '/';
+    if (to === '/about') return location.pathname === '/about';
+    return location.pathname.startsWith(to);
+  };
 
   return (
     <>
@@ -81,7 +86,7 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search math tools"
+              aria-label="Search math tools and guides"
               className="flex h-9 w-9 items-center justify-center rounded-full text-[#172554] transition-colors hover:bg-[#F5F0FF] hover:text-[#6D28D9] sm:h-10 sm:w-10 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <Search className="h-[19px] w-[19px]" />
@@ -111,22 +116,20 @@ export const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Shortcut Navigation Strip */}
+        {/* Main Navigation Strip (Home, Tools, Categories, Guides, About, Saved Tools) */}
         <nav
-          aria-label="Quick category shortcuts"
+          aria-label="Primary navigation"
           className="border-t border-[#E4E8F5]/70 bg-gradient-to-r from-[#F8FAFF] via-[#F5F0FF]/70 to-[#F8FAFF] dark:border-[#222952] dark:from-[#0D1024] dark:via-[#141833] dark:to-[#0D1024]"
         >
           <div className="no-scrollbar mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-3 py-2 sm:justify-center sm:px-6">
-            {SHORTCUT_NAV.map((item) => {
+            {PRIMARY_NAV.map((item) => {
               const Icon = item.icon;
-              const active =
-                item.to === '/tools'
-                  ? location.pathname === '/tools'
-                  : location.pathname === item.to;
+              const active = isActive(item.to);
               return (
                 <Link
                   key={item.label}
                   to={item.to}
+                  aria-current={active ? 'page' : undefined}
                   className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold transition-all sm:px-3.5 ${
                     active
                       ? 'border-[#6D28D9] bg-[#6D28D9] text-white shadow-sm'
@@ -176,10 +179,13 @@ export const Header: React.FC = () => {
             <div className="mt-4 space-y-1">
               {[
                 { to: '/', label: 'Home', icon: Home },
-                { to: '/tools', label: `All Math Tools (${MATH_TOOLS.length})`, icon: Calculator },
+                { to: '/tools', label: `Tools (${MATH_TOOLS.length})`, icon: Calculator },
                 { to: '/categories', label: `Categories (${MATH_CATEGORIES.length})`, icon: LayoutGrid },
-                { to: '/countries', label: `Countries (${COUNTRIES_CATALOG.length})`, icon: Globe2 },
+                { to: '/guides', label: `Guides (${MATH_ARTICLES.length})`, icon: BookOpen },
+                { to: '/about', label: 'About', icon: Info },
+                { to: '/about-founder', label: 'About Founder', icon: User },
                 { to: '/saved', label: `Saved Tools (${bookmarks.length})`, icon: Bookmark },
+                { to: '/contact', label: 'Contact Us', icon: Mail },
               ].map((link) => {
                 const Icon = link.icon;
                 const active = location.pathname === link.to;
@@ -225,13 +231,11 @@ export const Header: React.FC = () => {
 
             <div className="mt-6 border-t border-[#E4E8F5] pt-4 dark:border-slate-800">
               <p className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-[#5B6B8C] dark:text-slate-400">
-                Company &amp; Legal
+                Legal
               </p>
               <div className="space-y-1 text-sm">
-                <Link to="/about" className="block rounded-lg px-3 py-1.5 text-[#5B6B8C] hover:text-[#6D28D9] dark:text-slate-400">About Us</Link>
-                <Link to="/contact" className="block rounded-lg px-3 py-1.5 text-[#5B6B8C] hover:text-[#6D28D9] dark:text-slate-400">Contact Us</Link>
                 <Link to="/privacy-policy" className="block rounded-lg px-3 py-1.5 text-[#5B6B8C] hover:text-[#6D28D9] dark:text-slate-400">Privacy Policy</Link>
-                <Link to="/terms-and-conditions" className="block rounded-lg px-3 py-1.5 text-[#5B6B8C] hover:text-[#6D28D9] dark:text-slate-400">Terms and Conditions</Link>
+                <Link to="/terms-and-conditions" className="block rounded-lg px-3 py-1.5 text-[#5B6B8C] hover:text-[#6D28D9] dark:text-slate-400">Terms &amp; Conditions</Link>
                 <Link to="/disclaimer" className="block rounded-lg px-3 py-1.5 text-[#5B6B8C] hover:text-[#6D28D9] dark:text-slate-400">Disclaimer</Link>
               </div>
             </div>
@@ -239,7 +243,7 @@ export const Header: React.FC = () => {
             <div className="mt-auto pt-6 text-xs text-[#5B6B8C] dark:text-slate-500">
               <p className="font-semibold text-[#172554] dark:text-slate-300">RajMathBox</p>
               <p>Part of RajToolBox Network</p>
-              <p>Owner &amp; Founder: Raj Singh Sengar</p>
+              <p>Founder: Raj Singh Sengar (B.Sc. Physics)</p>
             </div>
           </aside>
         </div>

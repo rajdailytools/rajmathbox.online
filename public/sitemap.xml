@@ -1,314 +1,548 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rajmathbox.online/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/countries</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/percentage-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/percentage-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/fraction-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/fraction-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/scientific-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/scientific-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/average-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/average-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/algebra-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/algebra-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/equation-solver</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/equation-solver</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/quadratic-equation-solver</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/quadratic-equation-solver</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/simplifying-expressions-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/simplifying-expressions-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/lcm-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/lcm-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/hcf-gcd-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/hcf-gcd-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/prime-number-checker</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/prime-number-checker</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/factorization-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/factorization-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/ratio-and-proportion-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/ratio-and-proportion-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/profit-and-loss-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/profit-and-loss-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/simple-and-compound-interest-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/simple-and-compound-interest-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/area-and-perimeter-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/area-and-perimeter-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/volume-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/volume-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/tools/geometry-calculator</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/tools/geometry-calculator</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/basic-math-calculators</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rajmathbox.online/categories/algebra-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/basic-math-calculators</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/geometry-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/algebra-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/trigonometry-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/geometry-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/calculus-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/trigonometry-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/statistics-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/calculus-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/probability-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/statistics-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/fraction-and-decimal-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/probability-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/percentage-and-ratio-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/fraction-and-decimal-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/arithmetic-and-number-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/percentage-and-ratio-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/equation-and-formula-solvers</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/arithmetic-and-number-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/unit-converters</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/equation-and-formula-solvers</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/measurement-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/unit-converters</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/financial-math-calculators</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/measurement-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/categories/educational-math-tools</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/financial-math-calculators</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/india/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/categories/educational-math-tools</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/usa/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/what-is-mathematics-complete-introduction</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/uk/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/types-of-mathematics-explained</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/canada/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/basic-mathematics-formulas</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/australia/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/important-algebra-formulas</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/germany/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/percentage-meaning-and-calculation</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/france/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/how-to-calculate-fractions</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/uae/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/fractions-vs-decimals</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/singapore/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/what-are-prime-numbers</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/country/japan/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/factors-and-multiples-explained</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/about</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/guides/hcf-and-lcm-complete-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/how-to-solve-linear-equations</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/quadratic-equations-explained</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/algebraic-expressions-and-identities</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/ratio-and-proportion-explained</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/average-formula-and-examples</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/profit-and-loss-mathematics</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/simple-interest-vs-compound-interest</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/geometry-basic-concepts-and-formulas</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/area-and-perimeter-formulas</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/volume-formulas-for-3d-shapes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/mensuration-formulas-for-exams</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/number-system-complete-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/divisibility-rules-from-2-to-11</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/squares-and-square-roots</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/cubes-and-cube-roots</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/bodmas-rule-explained</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/trigonometry-basics-and-formulas</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/statistics-mean-median-and-mode</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/probability-basic-concepts-and-examples</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/mathematics-preparation-tips-for-competitive-exams</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/exponents-and-powers-explained</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/logarithms-explained</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/simultaneous-equations-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/sequences-and-series-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/trigonometric-identities-and-ratios</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/heights-and-distances-trigonometry</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/introduction-to-calculus</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/differentiation-basics</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/integration-basics</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/range-variance-and-standard-deviation</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/permutations-and-combinations</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/matrices-and-determinants-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/complex-numbers-explained</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/set-theory-and-functions</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/unit-conversion-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/speed-distance-and-time</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/work-and-time-problems</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/guides/discount-calculations-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/about</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/about-founder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.rajmathbox.online/contact</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/contact</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://rajmathbox.online/privacy-policy</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/privacy-policy</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/terms-and-conditions</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/terms-and-conditions</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://rajmathbox.online/disclaimer</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.rajmathbox.online/disclaimer</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
